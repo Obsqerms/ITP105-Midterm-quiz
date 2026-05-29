@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Networking Midterm Reviewer Quiz</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        .question-box {
+            background: #334155;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .question {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            background: #475569;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        label:hover {
+            background: #64748b;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #38bdf8;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+
+        .correct {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .wrong {
+            color: #f87171;
+            font-weight: bold;
+        }
+
+        #score {
+            text-align: center;
+            font-size: 25px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Networking Midterm Reviewer Quiz</h1>
+
+        <div id="quiz"></div>
+
+        <button onclick="submitQuiz()">Submit Quiz</button>
+        <button onclick="retakeQuiz()">Retake Quiz</button>
+
+        <div id="score"></div>
+
+    </div>
+
+    <script>
+        const quizData = [{ question: "1. What is the primary function of a router?", choices: ["Print documents", "Connect different networks", "Store files", "Create VLANs"], answer: "Connect different networks" }, { question: "2. What does a router use to determine the best path for data?", choices: ["MAC table", "ARP table", "Routing table", "DNS table"], answer: "Routing table" }, { question: "3. Which topology describes the actual arrangement of cables and devices?", choices: ["Logical topology", "Star topology", "Physical topology", "Bus topology"], answer: "Physical topology" }, { question: "4. Which topology describes the path of data in a network?", choices: ["Logical topology", "Physical topology", "Ring topology", "Mesh topology"], answer: "Logical topology" }, { question: "5. Which operating system is commonly used by Cisco routers?", choices: ["Linux", "Android", "Cisco IOS", "Windows Server"], answer: "Cisco IOS" }, { question: "6. Which type of memory loses data when power is removed?", choices: ["ROM", "Flash", "RAM", "NVRAM"], answer: "RAM" }, { question: "7. What does DHCP stand for?", choices: ["Dynamic Host Configuration Protocol", "Digital Host Communication Process", "Data Host Configuration Process", "Dynamic Hardware Communication Protocol"], answer: "Dynamic Host Configuration Protocol" }, { question: "8. What does SVI stand for?", choices: ["Switch Virtual Interface", "Secure VLAN Interface", "Static Virtual Interface", "Shared VLAN Interface"], answer: "Switch Virtual Interface" }, { question: "9. Which command saves the running configuration?", choices: ["show run", "copy running-config startup-config", "reload", "save startup"], answer: "copy running-config startup-config" }, { question: "10. Which LED color usually indicates a good connection?", choices: ["Blue", "Red", "Green", "Yellow"], answer: "Green" }, { question: "11. What does VTP stand for?", choices: ["Virtual Transfer Protocol", "VLAN Trunking Protocol", "VLAN Transfer Program", "Virtual Trunk Protocol"], answer: "VLAN Trunking Protocol" }, { question: "12. Which type of link supports multiple VLANs?", choices: ["Access link", "Serial link", "Trunk link", "Console link"], answer: "Trunk link" }, { question: "13. Which VTP mode can create and delete VLANs?", choices: ["Client", "Transparent", "Server", "Passive"], answer: "Server" }, { question: "14. Which VTP mode cannot modify VLAN databases?", choices: ["Server", "Client", "Root", "Native"], answer: "Client" }, { question: "15. What command sets a switch as VTP server?", choices: ["vtp enable", "vtp mode server", "switch server", "server vlan"], answer: "vtp mode server" }, { question: "16. What command configures a trunk port?", choices: ["switchport mode access", "switchport mode trunk", "trunk enable", "vlan trunk"], answer: "switchport mode trunk" }, { question: "17. All switches in a VTP domain must have the same _____.", choices: ["Cable", "Hostname", "Domain name", "MAC address"], answer: "Domain name" }, { question: "18. Which command verifies VLANs?", choices: ["show ip route", "show vlan brief", "show arp", "show interfaces"], answer: "show vlan brief" }, { question: "19. What command creates VLAN 10?", choices: ["interface vlan 10", "vlan 10", "switchport vlan 10", "create vlan 10"], answer: "vlan 10" }, { question: "20. Which command sets a port to access mode?", choices: ["switchport mode access", "switchport mode trunk", "access vlan", "port access"], answer: "switchport mode access" }, { question: "21. What does VLAN stand for?", choices: ["Virtual LAN", "Variable LAN", "Visual LAN", "Virtual Link Area Network"], answer: "Virtual LAN" }, { question: "22. What is the default VLAN on Cisco switches?", choices: ["VLAN 0", "VLAN 1", "VLAN 10", "VLAN 100"], answer: "VLAN 1" }, { question: "23. Which type of port carries only one VLAN?", choices: ["Trunk port", "Access port", "WAN port", "Console port"], answer: "Access port" }, { question: "24. Why are VLANs important?", choices: ["Separate broadcast domains", "Remove switches", "Disable routing", "Replace IP addresses"], answer: "Separate broadcast domains" }, { question: "25. What is Inter-VLAN Routing?", choices: ["Communication within same VLAN", "Communication between different VLANs", "Internet browsing", "Wireless routing"], answer: "Communication between different VLANs" }, { question: "26. Why is Inter-VLAN Routing needed?", choices: ["VLANs cannot communicate by default", "VLANs automatically communicate", "Routers unnecessary", "Switches cannot connect PCs"], answer: "VLANs cannot communicate by default" }, { question: "27. Which device is commonly used for Inter-VLAN Routing?", choices: ["Router", "Printer", "Access Point", "Hub"], answer: "Router" }, { question: "28. Traditional Inter-VLAN Routing requires _____.", choices: ["One interface", "Multiple physical interfaces", "No switchports", "Wireless only"], answer: "Multiple physical interfaces" }, { question: "29. Router-on-a-stick uses how many physical interfaces?", choices: ["0", "1", "2", "4"], answer: "1" }, { question: "30. Router-on-a-stick uses _____.", choices: ["Access links", "Trunk links", "Fiber only", "Console cable"], answer: "Trunk links" }, { question: "31. What are subinterfaces?", choices: ["Physical routers", "Virtual interfaces", "Switch ports", "Wireless channels"], answer: "Virtual interfaces" }, { question: "32. Which command creates a subinterface?", choices: ["interface g0/0.10", "vlan 10", "trunk enable", "ip route"], answer: "interface g0/0.10" }, { question: "33. Which command assigns encapsulation to VLAN?", choices: ["encapsulation dot1q vlan-id", "vlan enable", "ip encapsulation", "switch vlan"], answer: "encapsulation dot1q vlan-id" }, { question: "34. What does dot1q provide?", choices: ["VLAN tagging", "DNS", "IP addressing", "Encryption"], answer: "VLAN tagging" }, { question: "35. What is the purpose of ping command?", choices: ["Delete VLAN", "Test connectivity", "Configure routing", "Create passwords"], answer: "Test connectivity" }, { question: "36. Which utility confirms routed path between devices?", choices: ["FTP", "Telnet", "Tracert", "SSH"], answer: "Tracert" }, { question: "37. Which command verifies trunk links?", choices: ["show interfaces trunk", "show vlan brief", "show arp", "show route"], answer: "show interfaces trunk" }, { question: "38. What command changes the hostname of a router?", choices: ["name", "router-name", "hostname", "set host"], answer: "hostname" }, { question: "39. What command creates a message banner?", choices: ["banner motd", "motd enable", "banner login", "display message"], answer: "banner motd" }, { question: "40. Which command activates a router interface?", choices: ["startup", "no shutdown", "interface up", "power on"], answer: "no shutdown" }, { question: "41. What is a loopback interface?", choices: ["Physical interface", "Internal logical interface", "Wireless interface", "ISP interface"], answer: "Internal logical interface" }, { question: "42. Which routing protocol commonly uses loopback interfaces?", choices: ["FTP", "OSPF", "HTTP", "VLAN"], answer: "OSPF" }, { question: "43. Which command shows IPv4 interface summaries?", choices: ["show ip interface brief", "show vlan brief", "show arp", "show history"], answer: "show ip interface brief" }, { question: "44. Which command displays the routing table?", choices: ["show running-config", "show ip route", "show vlan", "show startup-config"], answer: "show ip route" }, { question: "45. Which command displays IPv6 routes?", choices: ["show ipv6 route", "show ip route", "ipv6 show", "route ipv6"], answer: "show ipv6 route" }, { question: "46. What does the pipe symbol (|) help do?", choices: ["Restart router", "Filter command output", "Configure VLANs", "Encrypt traffic"], answer: "Filter command output" }, { question: "47. Which keys recall previous commands?", choices: ["Ctrl+P or Up Arrow", "Ctrl+S", "Ctrl+N", "Tab"], answer: "Ctrl+P or Up Arrow" }, { question: "48. By default, how many commands are stored in history?", choices: ["5", "10", "20", "50"], answer: "10" }, { question: "49. Which command displays command history?", choices: ["show commands", "show history", "history view", "show previous"], answer: "show history" }, { question: "50. What are directly connected routes?", choices: ["Networks learned from active interfaces", "Wireless routes", "Static DNS entries", "Printer connections"], answer: "Networks learned from active interfaces" }, { question: "51. What are remote routes?", choices: ["Routes connected to other routers", "Printer connections", "Local host routes", "Wireless passwords"], answer: "Routes connected to other routers" }, { question: "52. Which route code represents static routes?", choices: ["C", "D", "S", "O"], answer: "S" }, { question: "53. Which route code represents directly connected routes?", choices: ["C", "S", "O", "D"], answer: "C" }, { question: "54. What is a benefit of static routing?", choices: ["Higher bandwidth usage", "Better security", "Automatic updates", "No configuration needed"], answer: "Better security" }, { question: "55. Which command configures a default IPv4 static route?", choices: ["ip route 0.0.0.0 0.0.0.0", "default route ip", "route default", "static default"], answer: "ip route 0.0.0.0 0.0.0.0" }, { question: "56. What is the main advantage of dynamic routing?", choices: ["Manual updates", "Adapts automatically to topology changes", "Removes VLANs", "Disables interfaces"], answer: "Adapts automatically to topology changes" }, { question: "57. Which dynamic routing protocol is mentioned?", choices: ["RIP", "OSPF", "EIGRP", "All of the above"], answer: "All of the above" }, { question: "58. What does convergence mean in routing?", choices: ["Routers finish updating routing tables", "Routers shut down", "VLANs deleted", "Switches disconnect"], answer: "Routers finish updating routing tables" }, { question: "59. Which route code represents OSPF routes?", choices: ["O", "S", "D", "L"], answer: "O" }, { question: "60. Which route code represents EIGRP routes?", choices: ["C", "D", "O", "S"], answer: "D" }];
+
+        const quiz = document.getElementById("quiz");
+
+        function loadQuiz() {
+
+            quiz.innerHTML = "";
+
+            quizData.forEach((q, index) => {
+
+                const div = document.createElement("div");
+                div.classList.add("question-box");
+
+                let choicesHTML = "";
+
+                q.choices.forEach(choice => { choicesHTML += ` <label onclick="checkAnswer(${index}, '${choice}')"> <input type="radio" name="question${index}" value="${choice}"> ${choice} </label> `; });
+                div.innerHTML = `
+                <div class="question">${q.question}</div>
+                        ${choicesHTML}
+            <div id="result${index}"></div>
+`;
+
+                quiz.appendChild(div);
+
+            });
+
+        }
+
+        loadQuiz();
+
+        function submitQuiz() {
+
+            let score = 0;
+
+            quizData.forEach((q, index) => {
+
+                const selected = document.querySelector(`input[name="question${index}"]:checked`);
+
+                const result = document.getElementById(`result${index}`);
+
+                if (selected) {
+
+                    if (selected.value === q.answer) {
+
+                        score++;
+
+                        result.innerHTML = `<p class="correct">✔ Correct Answer: ${q.answer}</p>`;
+
+                    } else {
+
+                        result.innerHTML = `<p class="wrong">✘ Wrong! Correct Answer: ${q.answer}</p>`;
+
+                    }
+
+                } else {
+
+                    result.innerHTML = `<p class="wrong">No Answer! Correct Answer: ${q.answer}</p>`;
+
+                }
+
+            });
+
+            document.getElementById("score").innerHTML =
+                `Your Score: ${score} / ${quizData.length}`;
+
+        }
+
+        function retakeQuiz() {
+
+            loadQuiz();
+
+            document.getElementById("score").innerHTML = "";
+
+            window.scrollTo(0, 0);
+
+        }
+
+        function checkAnswer(index, selectedChoice){ const result = document.getElementById(`result${index}`); if(selectedChoice === quizData[index].answer){ result.innerHTML = `<p class="correct">✔ Correct!</p>`; }else{ result.innerHTML = `<p class="wrong"> ✘ Wrong! Correct Answer: ${quizData[index].answer} </p>`; } }
+
+    </script>
+
+</body>
+
+</html>
